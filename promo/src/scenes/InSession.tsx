@@ -20,8 +20,10 @@ export const InSession: React.FC = () => {
   const windowIn = enter(frame, 0, 24);
   const buttons = enter(frame, BUTTONS_AT, 20) * (1 - ramp(frame, PRESS_AT + 14, PRESS_AT + 26));
   const press = ramp(frame, PRESS_AT, PRESS_AT + 6) - ramp(frame, PRESS_AT + 6, PRESS_AT + 14);
-  const dim = ramp(frame, 220, 242) - ramp(frame, 290, 318);
-  const flip = ramp(frame, 246, 288);
+  // Back at full brightness by frame 298, so the `work` chip is on screen
+  // for a full second before the cut.
+  const dim = ramp(frame, 215, 235) - ramp(frame, 274, 298);
+  const flip = ramp(frame, 238, 272);
   const typed = typedText(COPY.inSession.command, frame, TYPE_AT, 20, FPS);
   const [confirm, cancel] = COPY.inSession.buttons;
   return (
