@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "studio": "remotion studio src/index.ts",
-    "render": "node scripts/render.mjs",
+    "music": "node scripts/music.mjs",
+    "render":"node scripts/render.mjs",
     "gif": "node scripts/gif.mjs",
     "poster": "node scripts/poster.mjs",
     "frames": "node scripts/frames.mjs",

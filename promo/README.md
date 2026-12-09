@@ -45,11 +45,24 @@ Say only what the top-level README says, and keep the end card's
 
 ## Music
 
-The video works without sound. To add a track, put it at
-`public/bgm.mp3` and render again; without that file the MP4 has no audio
-stream. Cuts sit on a half-second grid, which suits a track around
-120 BPM. Use only music you have the right to publish. `public/bgm.mp3`
-is yours to add and is not part of this repository.
+The video works without sound, and with it:
+
+```
+npm run music      # writes public/bgm.mp3
+npm run render
+```
+
+`scripts/music.mjs` synthesises the whole track (120 BPM, 35 s) and the
+sound effects from sine waves and noise, so it is original to this
+repository and needs no licence. The effects (key clicks, the chip flip,
+the check marks) are placed on the video's frames: when you change a
+scene's timing, change the frame numbers in that script too.
+
+`npm run render` uses `public/bgm.mp3` when it exists; without it the MP4
+has no audio stream. To use your own track instead, put it at that path.
+Cuts sit on a half-second grid, which suits a track around 120 BPM. Use
+only music you have the right to publish. `public/bgm.mp3` is generated
+or yours, and is not committed.
 
 ## GIF size
 

@@ -3,7 +3,7 @@
 // exits 1 when there is one.
 
 import {existsSync, statSync} from 'node:fs';
-import {capture, GIF, MP4} from './lib.mjs';
+import {BGM, capture, GIF, MP4} from './lib.mjs';
 
 const problems = [];
 const expect = (what, got, want) => {
@@ -27,6 +27,10 @@ if (existsSync(MP4)) {
   const seconds = Number(info.format.duration);
   if (Math.abs(seconds - 35) > 0.05) problems.push(`mp4 duration: got ${seconds} s, want 35 s`);
   const audio = info.streams.some((s) => s.codec_type === 'audio');
+  // With a track in public/, the video must carry it (AAC, as X expects).
+  if (existsSync(BGM)) {
+    expect('mp4 audio codec', info.streams.find((s) => s.codec_type === 'audio')?.codec_name, 'aac');
+  }
   console.log(`${MP4}: ${video.width}x${video.height}, ${video.r_frame_rate} fps, ${seconds.toFixed(2)} s, audio: ${audio ? 'yes' : 'no'}`);
 }
 
