@@ -61,7 +61,7 @@ type faultEnv struct {
 
 // parseFaults reads PARITYDESK_FAULT:
 //
-//	after:<phase>  the recovery drill (docs/release-checklist.md): the run
+//	after:<phase>  the recovery drill: the run
 //	               stops right after that phase's intent, as if killed.
 //	               The phase must have intents (crashPhases); any other
 //	               phase is refused. A switch or sync that skips the

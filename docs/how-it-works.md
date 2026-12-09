@@ -13,8 +13,7 @@ the app's default location, the others parked next to it as
 the folder of the account you are switching to, swaps the two folders,
 and relaunches Claude.
 
-paritydesk is designed so that no account has to sign in again (release
-checklist steps 8 and 10 check this). If Claude still asks for a sign-in,
+paritydesk is designed so that no account has to sign in again. If Claude still asks for a sign-in,
 paritydesk exits 51, described in
 [if-something-goes-wrong.md](if-something-goes-wrong.md#needs-sign-in).
 paritydesk never touches credentials.
@@ -28,20 +27,18 @@ sort and group-by) are not part of a rollback.
 ## What has been confirmed on a real Mac
 
 paritydesk claims a capability only after a check by hand on the real
-app backs it. The results are recorded in
-[ADR 0003](adr/0003-online-reconcile.md); the ids in parentheses are its
-spike and finding numbers:
+app backs it. The ids in parentheses are the maintainers' spike and
+finding numbers:
 
 - **Quitting is clean and polite.** An Apple Event quits Claude cleanly;
   a signal does not, so paritydesk never sends one (S3, finding 2). When
   a Code session is still working, Claude answers the quit with its own
   dialog (finding 1); paritydesk is designed to wait for your answer and
-  never force a quit (release checklist step 15 confirms it).
+  never force a quit (not yet confirmed on a real Mac).
 - **A background job started from a Code session survives Claude
   quitting.** A launchd job started from a Code session quit and
   relaunched Claude three times without an Automation prompt (S3);
-  paritydesk's own switch from a Code session is release checklist
-  step 13.
+  paritydesk's own switch from a Code session is not yet confirmed.
 - **Sidebar order survives a relaunch** when it is written to both of
   the places Claude keeps it, which is how paritydesk writes it. Values
   Claude later replaces are reported, not fought over (S1, S4).
@@ -56,9 +53,8 @@ spike and finding numbers:
   move it between accounts (S18, finding 5).
 
 Everything else is covered by automated tests with synthetic data, plus
-read-only checks of real log lines and data copies recorded in ADR 0003.
-The [release checklist](release-checklist.md) confirms it on a real Mac
-before a release; until then this page describes it as designed.
+read-only checks of real log lines and data copies. Until it is confirmed
+on a real Mac, this page describes it as designed.
 
 ## Scope of v0.1
 
@@ -66,18 +62,15 @@ v0.1 is designed to carry Code sessions, backlog and scheduled tasks,
 environments, the sidebar's group order, pin order and view, selected app
 preferences, window size, worktree registrations and, if you opt in, MCP
 servers, in both directions with the newest change winning. Each item
-becomes a claim only once the release checklist has confirmed it on a
-real Mac.
+becomes a claim only once it has been confirmed on a real Mac.
 
-A staged Claude update installs when Claude quits (finding 4 of
-ADR 0003), so a switch lets it install first and checks the new version
+A staged Claude update installs when Claude quits (finding 4), so a switch lets it install first and checks the new version
 before it syncs anything. That path has not yet been run against the real
-app (release checklist, step 20).
+app.
 
 ## v0.2 additions (new, not yet confirmed on a real Mac)
 
-The [CHANGELOG](../CHANGELOG.md) lists every v0.2 change and the release
-checklist step that confirms it.
+The [CHANGELOG](../CHANGELOG.md) lists every v0.2 change.
 
 ### Waiting for working sessions
 
@@ -85,8 +78,8 @@ paritydesk waits for working sessions before quitting Claude. It finds
 them in Claude's log, lists them in the plan and waits for them; Claude's
 own quit dialog stays the last guard. It refuses to run when a folder was
 signed in, inside Claude, to another profile's account
-([ADR 0007](adr/0007-log-signals.md); the patterns read from the app's
-code are confirmed on a real Mac before a release).
+(the patterns read from the app's code are still to be confirmed on a
+real Mac).
 
 ### Checking that no process holds a file
 
@@ -100,8 +93,7 @@ sandbox), the switch stops before writing anything.
 ### Sidebar: collapsed groups, sort and group-by
 
 Collapsed sidebar groups and fork families carry between accounts
-(`sync.collapsed_groups`), and so does the "show empty projects" setting
-([ADR 0009](adr/0009-sidebar-collapse-and-seed.md)). Under
+(`sync.collapsed_groups`), and so does the "show empty projects" setting. Under
 `sync.exclude`, collapsed project groups follow the same rule as their
 sessions; while any glob is set, collapsed fork families and project
 groups that are not plain paths stay on their account.
@@ -111,8 +103,7 @@ sidebar's group-by and sort): Claude keeps them per account on its
 servers and puts them back at launch. The switch queues those calls, and
 the next Code session's `/paritydesk:reconcile` makes them, with a hook
 that lets only the listed calls run while it works and never approves
-anything for you ([ADR 0005](adr/0005-online-layer.md); [release checklist](release-checklist.md#online-reconcile-v02)
-R-ON). `paritydesk online cancel` drops the waiting changes at any time.
+anything for you. `paritydesk online cancel` drops the waiting changes at any time.
 
 ### Pins
 
@@ -121,14 +112,13 @@ reads the pin list read-only and asks inside Claude before it pins or
 unpins anything (`/paritydesk:reconcile`, one approval card per other
 session). When unpinning a session would also unpin sessions under it,
 those are pinned again, or the unpin waits with a warning. A pin list
-that cannot be read only skips pins for that switch
-([ADR 0005](adr/0005-online-layer.md); [release checklist](release-checklist.md#pins-v02) R-PIN).
+that cannot be read only skips pins for that switch.
 `sync.pins = false` turns it off.
 
 ### Scratch workspaces
 
 Scratch workspaces (sessions started without a folder, Claude 7.x) are
-carried with their sessions ([ADR 0008](adr/0008-scratch-workspaces.md)).
+carried with their sessions.
 paritydesk copies the workspace to the other account's folder at the
 same path, so the session keeps its history and stays trusted.
 
@@ -156,10 +146,8 @@ same path, so the session keeps its history and stays trusted.
 `/paritydesk:artifacts` in a Code session saves the account's claude.ai
 artifacts into paritydesk's archive on this Mac, newest change winning
 and older versions kept in history. Publishing them to your other
-profiles is built but stays off until it has been confirmed on a real Mac
-([release checklist](release-checklist.md#artifact-sync-v02) R-AR-4). paritydesk never deletes an artifact;
-artifacts with several files, declared capabilities or another author are
-skipped ([ADR 0006](adr/0006-artifact-sync.md)). A switch never carries
+profiles is built but stays off until it has been confirmed on a real Mac. paritydesk never deletes an artifact; artifacts
+with several files, declared capabilities or another author are skipped. A switch never carries
 artifacts.
 
 ### Coming from an earlier folder-swap script

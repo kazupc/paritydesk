@@ -28,7 +28,7 @@ var (
 	defaultActivity = "lastActivityAt"
 	// legacyTombstoneTime is the member read from a tombstone holding an
 	// object instead of a bare number. App 6.28899.2 writes a bare number
-	// (ADR 0004); the object form is still read, never written.
+	//; the object form is still read, never written.
 	legacyTombstoneTime = []string{"deletedAt"}
 )
 

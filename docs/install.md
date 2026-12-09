@@ -1,9 +1,8 @@
 # Installing paritydesk
 
 paritydesk runs on macOS only. There are three ways to install it. All
-three are designed to give you the same binary. [Release
-checklist](release-checklist.md) steps 31 to 35 run each of them on a
-clean Mac, and this page changes if they find a problem.
+three are designed to give you the same binary. Each is to be tried on a
+clean Mac before a release, and this page changes if that finds a problem.
 
 paritydesk is unofficial and not affiliated with Anthropic; see
 [DISCLAIMER.md](../DISCLAIMER.md). After installing, run `paritydesk init`
@@ -56,7 +55,7 @@ To check that the installed binary is not quarantined:
 xattr -l "$(brew --prefix)/bin/paritydesk"
 ```
 
-Expected: no `com.apple.quarantine` line (release checklist step 33).
+Expected: no `com.apple.quarantine` line.
 
 Update with `brew upgrade paritydesk`. `brew install --HEAD
 kazupc/tap/paritydesk` builds the newest commit on `main` instead of a

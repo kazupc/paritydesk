@@ -8,8 +8,7 @@ thin shell script around two commands:
 
 They are designed to behave exactly like those commands; they add no
 logic of their own. They have been tested only against a fake
-`paritydesk` binary, not yet in SwiftBar, xbar or Raycast on a real Mac
-(release checklist steps 26 to 28).
+`paritydesk` binary, not yet in SwiftBar, xbar or Raycast on a real Mac.
 
 All three:
 

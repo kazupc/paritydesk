@@ -591,7 +591,7 @@ func TestDoctorAccountChange(t *testing.T) {
 
 // TestNativeLogNamePendingAdd: while a profile add is pending, Claude/ is
 // bound to no profile and the chain starts at an account no profile
-// registers (release checklist step 4). The folder is then named by its
+// registers. The folder is then named by its
 // masked account, never by an empty name.
 func TestNativeLogNamePendingAdd(t *testing.T) {
 	at := time.Date(2026, 1, 2, 2, 0, 0, 0, time.UTC)

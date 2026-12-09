@@ -168,15 +168,14 @@ same. And a maintainer must have set the repository variable
 "NOT RUN" line in the job summary. That is a limit of GitHub-hosted
 runners, not a pass: before every release, the stub-app tests must then
 be run on a self-hosted runner, or on a Mac or macOS virtual machine
-that has no `/Applications/Claude.app` and no real data, as
-`docs/release-checklist.md` describes (`e2e.sh` refuses to run while
+that has no `/Applications/Claude.app` and no real data (`e2e.sh` refuses to run while
 `/Applications/Claude.app` exists, so another user account on a Mac
 with the real app is not enough). Never run them on a Mac that has the
 real app or real data. The detached
 switch, `profile add` and
 `rollback` are not covered yet. The stub stands in for the real app;
 passing e2e runs do not show that paritydesk works with the real app.
-Those checks are the steps of `docs/release-checklist.md`.
+The maintainers check that by hand on a real Mac before a release.
 
 **The e2e tests must never target the real app.** They:
 
@@ -197,8 +196,8 @@ with the real bundle id or with paths under the real
 
 - Tests never touch the real app or its data: use `t.TempDir()`, the
   `testkit` data roots and the fakes. Constructors refuse real paths under
-  `go test`. No test needs the real app: checks against it are steps of
-  `docs/release-checklist.md`, and the e2e tests (`PARITYDESK_E2E=1`, CI
+  `go test`. No test needs the real app: maintainers check it by hand
+  before a release, and the e2e tests (`PARITYDESK_E2E=1`, CI
   only) drive the stub app.
 - Use only `testkit.FakeUUID(n)` ids (`00000000-0000-4000-8000-...`).
   Never commit real account, organization or session ids, names, email
@@ -221,8 +220,8 @@ text must stay ASCII-safe under `--ascii`.
 
 ## Capability claims
 
-The README claims a capability only after a runtime spike on the real app
-is recorded in `docs/adr/0003-online-reconcile.md` (decision D26).
+The README claims a capability only after a runtime check on the real app
+has confirmed it (decision D26).
 
 ## Writing a log signal pattern
 
@@ -251,8 +250,7 @@ ever refuses that, build with `-tags pd_nofdscan` to compile the stub
 
 ## Adding a message
 
-Every text a person reads is a message of the English catalog; the rules
-and the tests are in [docs/dev/i18n.md](docs/dev/i18n.md). paritydesk
+Every text a person reads is a message of the English catalog (`internal/i18n/catalog.go`). paritydesk
 prints English only and the plugin's skills translate for the user, so
 there is nothing to translate here. In short:
 

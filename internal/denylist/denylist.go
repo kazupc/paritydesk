@@ -37,7 +37,7 @@ var lsKeyFragments = []string{
 	"cookie",
 	"password",
 	"secret",
-	// The app's own backup of the sidebar store (ADR 0004). Writing it
+	// The app's own backup of the sidebar store. Writing it
 	// could make the app restore a state paritydesk did not plan.
 	"dframe-store.backup",
 }

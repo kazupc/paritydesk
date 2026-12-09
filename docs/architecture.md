@@ -5,11 +5,7 @@ comments cite: decisions (D), invariants (I), goals (G), review findings
 (C critical, H high, M medium, L low, K competitive) and runtime spikes
 (S). The design notes that first defined these ids are not part of the
 repository; each entry below is a short, self-contained summary of what
-the id means for the code. Spike results live in
-[ADR 0003](adr/0003-online-reconcile.md); the on-disk shapes observed on
-app 6.x and the decisions taken from them are in
-[ADR 0004](adr/0004-data-shape-survey.md); the binding contracts of v0.1
-are in the [implementation plan](dev/implementation-plan.md).
+the id means for the code.
 
 ## Map
 
@@ -121,7 +117,7 @@ the folder swap (P8), parking the leaving folder (P9), one state commit
 | S17 | Does the app keep an extended attribute on its data folder? | Run: yes. |
 | S18 | Does Claude in Chrome work on every account with one Chrome profile per account? | Run: yes. |
 
-**Log signals (v0.2, ADR 0007).** `internal/app` reads `main.log` and the
+**Log signals (v0.2).** `internal/app` reads `main.log` and the
 rotated `main1.log` … `main4.log` through one set of open descriptors
 (inode checked against the listing, opened again on a race), with
 cursors of inode and offset that survive rotation. Only record lines
@@ -168,13 +164,13 @@ records carry the holder's start time, so a reused pid is reported in
 
 Local Storage-only rows are verified from a snapshot copy after launch
 (`sources.LSVerifier`); a copy that cannot be read lists the row as
-unverified (exit 0). Facts and decisions: [ADR 0009](adr/0009-sidebar-collapse-and-seed.md).
+unverified (exit 0).
 
 ### Scratch workspaces (row 18b, v0.2)
 
 Row `scratch` (category `scratch`, implied by `sessions`) carries the
 scratch workspaces that session records name, at the same path in every
-folder ([ADR 0008](adr/0008-scratch-workspaces.md)). After the sessions
+folder. After the sessions
 row is merged, `sources/scratch.Refs` finds the workspaces Desired names
 (members of role `scratch_ref`); those present in the leaving folder are
 the carry set, recorded in the planned intent (`scratch_refs`). The
@@ -201,8 +197,7 @@ only when empty. Row scratch's post-hashes are a state object
 | Files | `<SupportDir>/online` | `queue.json`, `capture.json`, `lease.json`, `armed`, `stop`; hooks only create files (results, markers, denials, counters) |
 
 Locks: run lock, then the online lock (`<SupportDir>/locks/online.lock`);
-`online cancel` takes none for its stop marker. Facts and decisions:
-[ADR 0005](adr/0005-online-layer.md).
+`online cancel` takes none for its stop marker.
 
 ### Pins (v0.2)
 
@@ -217,8 +212,7 @@ Locks: run lock, then the online lock (`<SupportDir>/locks/online.lock`);
 Deviation from the design's plan example: unpins are not part of the
 DESTRUCTIVE line or its digest. That line describes offline operations
 that run without further asking; unpins never run offline, each is asked
-inside Claude and is counted in the plan's `online` line. Facts and
-decisions: [ADR 0005](adr/0005-online-layer.md), section "Pins".
+inside Claude and is counted in the plan's `online` line.
 
 ### Artifact sync (v0.2, beta)
 
@@ -233,8 +227,7 @@ PostToolUse payload, and the pure `Ingest` applies a completed round to
 the archive under `<SupportDir>/artifacts` (lock order: run, online,
 artifacts). The orchestrator only reads the archive (`ArtifactsView`):
 plan lines at P2, `due.json` after the P10 commit, profile rename and
-remove, and the doctor check. Facts and decisions:
-[ADR 0006](adr/0006-artifact-sync.md).
+remove, and the doctor check.
 
 ### Adopting folders of an earlier folder-swap script (v0.2)
 
@@ -263,6 +256,6 @@ structs keep the id and the arguments, and the text is rendered when it is
 printed or encoded, after the arguments are sanitized. paritydesk prints
 English only; the plugin's skills talk to the user in the language the
 user writes in and translate each printed line faithfully, keeping
-numbers, names, ids, codes and commands unchanged. Rules and tests:
-[dev/i18n.md](dev/i18n.md).
+numbers, names, ids, codes and commands unchanged. `TestRepoIsEnglishOnly` keeps the
+repository free of translations.
 

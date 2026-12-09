@@ -33,7 +33,7 @@ func repoFile(t *testing.T, rel string) string {
 
 // TestIntegrationScriptsShellcheck runs shellcheck on the integration
 // scripts and on the generated bash completion when shellcheck is
-// installed (CI and the release checklist install it).
+// installed (CI installs it).
 func TestIntegrationScriptsShellcheck(t *testing.T) {
 	sc, err := exec.LookPath("shellcheck")
 	if err != nil {

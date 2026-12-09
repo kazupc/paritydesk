@@ -100,7 +100,7 @@ type Sync struct {
 	GroupOrder   bool     `toml:"group_order" json:"group_order"`
 	// SidebarView enables row 10 through the OFF + verify path (written to
 	// Local Storage and the config mirror together, verified after launch,
-	// drift marked contested), as ADR 0003 allows. On by default, as the
+	// drift marked contested). On by default, as the
 	// design specifies; the in-app (ON) path is v0.2.
 	SidebarView  bool                `toml:"sidebar_view" json:"sidebar_view"`
 	PinnedOrder  bool                `toml:"pinned_order" json:"pinned_order"`
@@ -217,8 +217,8 @@ func Default() *Config {
 			Secrets:      "same-boundary",
 			Pins:         true,
 			Artifacts:    true,
-			// On by default once release checklist SO-1 (collapsed groups
-			// survive a relaunch) has passed; the CHANGELOG says so
+			// On by default once collapsed groups have been seen to
+			// survive a relaunch on a real Mac; the CHANGELOG says so
 			// if a release ships it off.
 			CollapsedGroups: true,
 		},

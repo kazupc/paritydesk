@@ -220,7 +220,7 @@ func (p *Platform) QuitAndWait(ctx context.Context, bundleID, bundlePath string,
 // WaitTurnEnded waits until main.log reports, after the cursor from,
 // that the given session's turn ended (a turn_ended or turn_cleared line
 // for it), then a settle delay, so an in-app switch does not trip the
-// app's own quit veto (ADR 0003 finding 1). from is recorded by the
+// app's own quit veto. from is recorded by the
 // invoking process before it hands off to the detached job
 // (SwitchOptions.LogOffset and LogInode), so a turn that ended before the
 // job reached P3 is found immediately, also after a rotation. A timeout

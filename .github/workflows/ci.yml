@@ -249,7 +249,7 @@ jobs:
         # maintainer has set the repository variable
         # PARITYDESK_E2E_ALLOW_SKIP to 1. Such a skip is a warning and a
         # "NOT RUN" line in the summary, nothing was tested, and the tests
-        # must be run by hand before a release (docs/release-checklist.md).
+        # must be run by hand before a release.
         env:
           PARITYDESK_E2E_BUNDLE_ID: dev.paritydesk.stubapp
           PARITYDESK_E2E_NONET: ${{ steps.ae2.outputs.e2e_nonet || steps.ae1.outputs.e2e_nonet }}

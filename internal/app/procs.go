@@ -68,7 +68,7 @@ func contentsRel(exe, bundlePath string) (string, bool) {
 	return strings.CutPrefix(parts[3], "Contents/")
 }
 
-// Executables inside the bundle that are not the app (ADR 0003 finding 3).
+// Executables inside the bundle that are not the app.
 const (
 	nativeHostRel  = "Helpers/chrome-native-host" // a child of Chrome
 	updaterName    = "ShipIt"                     // Squirrel's updater

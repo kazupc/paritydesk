@@ -4,7 +4,7 @@
 # downloaded, unsigned binary that Gatekeeper could quarantine (design
 # risk R8; paritydesk has no Developer ID and is not notarized).
 #
-# To publish a release (docs/release-checklist.md, "Release and install"):
+# To publish a release:
 #   1. Replace 0.0.0 in url with the release version (without the "v").
 #   2. Replace the sha256 with the output of
 #        curl -fsSL <url> | shasum -a 256

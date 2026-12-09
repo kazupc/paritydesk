@@ -39,8 +39,7 @@ func TestCatalogAnchorsDocumented(t *testing.T) {
 func TestDocsExist(t *testing.T) {
 	for _, rel := range []string{
 		"README.md", "PRIVACY.md", "SECURITY.md", "DISCLAIMER.md", "CONTRIBUTING.md", "CHANGELOG.md",
-		"docs/architecture.md", "docs/if-something-goes-wrong.md", "docs/release-checklist.md",
-		"docs/adr/0003-online-reconcile.md",
+		"docs/architecture.md", "docs/if-something-goes-wrong.md",
 		"docs/migration-from-legacy.md",
 	} {
 		if _, err := os.Stat(filepath.Join(repoRoot(t), filepath.FromSlash(rel))); err != nil {

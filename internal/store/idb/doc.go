@@ -11,7 +11,4 @@
 // info-log files, never reads the blob directory, and writes only into
 // its own temporary directory through Cloner. Errors carry fixed text and
 // base file names, never key or value bytes or absolute paths.
-//
-// Format facts and the reasoning behind every refusal are in spec-pins
-// section 4 and ADR 0005.
 package idb

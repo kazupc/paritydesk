@@ -1,5 +1,5 @@
 // Package artifacts keeps claude.ai artifacts the same on every
-// paritydesk profile (beta, ADR 0006).
+// paritydesk profile (beta).
 //
 // A sync is a chain of rounds. Each round is an ordinary reconcile-phase
 // queue of the online layer (internal/online), built from the archive by

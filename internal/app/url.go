@@ -4,7 +4,7 @@ import (
 	"github.com/kazupc/paritydesk/internal/ids"
 )
 
-// sessionURLPrefix is the link form confirmed by spike S10 (ADR 0003):
+// sessionURLPrefix is the link form confirmed by spike S10:
 // it focuses a given local session, warm or cold.
 const sessionURLPrefix = "claude://claude.ai/epitaxy/"
 

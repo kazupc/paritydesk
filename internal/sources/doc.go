@@ -12,7 +12,7 @@
 //	presets/      row environments (LS presets + ccd-session-presets.json,
 //	              session→environment map)
 //	sidebar/      rows group-order, sidebar-view, pinned-order (LS and the
-//	              config mirror, written together, ADR 0003)
+//	              config mirror, written together)
 //	prefs/        rows app-prefs and mcp-servers (claude_desktop_config.json)
 //	worktrees/    row worktrees (git-worktrees.json)
 //	windowstate/  row window-state

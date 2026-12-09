@@ -208,7 +208,7 @@ func (dr *doctor) add(id, status string, detail i18n.Text) {
 // Doctor checks the installation: app version and mode, probes per folder,
 // folder identities (masked), markers, unclassified top-level entries,
 // other tools, Automation, staged update, Chrome bridge connection after
-// the last launch and the one-profile-per-account setup (ADR 0003), and
+// the last launch and the one-profile-per-account setup, and
 // account-looks-managed hints. It never writes.
 func (o *Orchestrator) Doctor(ctx context.Context, opts DoctorOptions) ([]Check, error) {
 	d := o.d

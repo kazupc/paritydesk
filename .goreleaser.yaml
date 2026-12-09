@@ -9,7 +9,7 @@
 # Builds are designed to be reproducible: -trimpath, no build id, CGO
 # off, and every timestamp (binary mtime, archive entries) comes from the
 # commit, not from the clock. A rebuild must use the same Go version as
-# the release (release checklist step 31); this has not been checked yet. paritydesk is not notarized (there is no Developer ID);
+# the release; this has not been checked yet. paritydesk is not notarized (there is no Developer ID);
 # see docs/install.md.
 version: 2
 
@@ -100,7 +100,7 @@ checksum:
 #   - artifacts: archive
 
 release:
-  # A person reviews the draft and publishes it (release checklist).
+  # A person reviews the draft and publishes it.
   draft: true
   prerelease: auto
   name_template: "paritydesk {{ .Version }}"

@@ -14,3 +14,7 @@ coverage.*
 !internal/**/testdata/**/*.log
 # rapid writes property-test failfiles here when a property fails; never commit them
 **/testdata/rapid/
+# Maintainer-only notes: kept in the local checkout, never published
+/docs/adr/
+/docs/dev/
+/docs/release-checklist.md

@@ -64,7 +64,7 @@ func LS(t testing.TB, folder string) kv.Reader {
 }
 
 // Rich returns a folder spec that fills every v0.1 row with the shapes
-// observed on app 6.28899.2 (ADR 0004). Variants 1 and 2 share some
+// observed on app 6.28899.2. Variants 1 and 2 share some
 // session and preset ids but differ in content and order, so one can be
 // synced onto the other. Token-bearing fields (config.json, env values,
 // buddy-tokens.json) hold Canary.

@@ -20,7 +20,7 @@ Three rules hold for every error:
 Nothing was changed. Check the command with `paritydesk help <command>`.
 A switch inside a non-interactive context (a script, or the plugin) needs
 `--yes` or a confirmed plan, because paritydesk cannot ask you there.
-An unknown value in `PARITYDESK_FAULT` (the release checklist's
+An unknown value in `PARITYDESK_FAULT` (the maintainers'
 recovery drill) also exits 2, for every command, `status` and `recover`
 included: unset the variable.
 
@@ -295,7 +295,7 @@ again; if a run was interrupted it says so. Please report the problem
 with a support archive (see below), or with `paritydesk log` and
 `paritydesk doctor` output (both are redacted).
 
-The recovery drill of the release checklist (`PARITYDESK_FAULT=after:<phase>`)
+The maintainers' recovery drill (`PARITYDESK_FAULT=after:<phase>`)
 also exits 70 on purpose: the run stops as if the process had been
 killed, and `paritydesk status` then asks for `paritydesk recover`.
 

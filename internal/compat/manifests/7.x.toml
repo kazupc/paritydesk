@@ -1,14 +1,14 @@
 # Compatibility manifest for Claude desktop 7.x.
 #
 # Started as a copy of 6.x.toml. On 7.37095.0 every 6.x probe passed on two
-# data folders and every filled-in log pattern still matched (ADR 0003).
+# data folders and every filled-in log pattern still matched.
 # Differences from 6.x: session records gained titleSetAtMs and
 # writtenRepositories, and eight new top-level entries are listed under
 # never_until_classified.
-# v0.2: row scratch (ADR "scratch workspaces", docs/adr/0008).
+# v0.2: row scratch.
 #
 # Values are key names, file names and log text as they appear on disk on a
-# tested Mac (ADR 0003); never byte offsets or identifiers from the app
+# tested Mac; never byte offsets or identifiers from the app
 # bundle. Templates: {acct} and {org} are the replica's account and
 # organization UUIDs. Session-scoped files are relative to
 # claude-code-sessions/{acct}/{org}; other files to the data folder.
@@ -42,7 +42,7 @@ session_scoped = true
 per_org = true
 probes = ["sessions-dir", "sessions-records", "sessions-idx-version"]
 [row.fields]
-# Field names below were observed read-only on app 6.28899.2 (ADR 0004),
+# Field names below were observed read-only on app 6.28899.2,
 # except the run_state and resume_mark names marked as read from the
 # app's code (spikes S14, S15).
 # A record field that no role lists comes from the winning record (D8).
@@ -86,13 +86,13 @@ busy = []
 max_time = ["lastActivityAt", "lastFocusedAt", "titleSetAtMs"]
 # Fork and routine family links (dotted paths into nested objects).
 # rewindEdges[].parent is not listed: it links turns inside one record's
-# own history (ADR 0004).
+# own history.
 parent = ["forkedFromSessionId", "spawnedFrom.sessionId", "startChain.firstSessionId"]
 # A session's worktree: these fields move together as one unit in field
 # merges, so a record never pairs one side's worktree with the other
 # side's working directory. cwd is in the group because it is the
 # session's working directory; whether the app sets it to the worktree
-# path is not yet confirmed (release checklist step 19). worktree_path is
+# path is not yet confirmed. worktree_path is
 # the absolute path the loss guard checks.
 worktree = ["worktreeName", "worktreePath", "branch", "sourceBranch", "cwd"]
 worktree_path = ["worktreePath"]
@@ -123,7 +123,7 @@ per_org = true
 probes = ["tasks-backlog", "tasks-backlog-version", "tasks-scheduled", "tasks-scheduled-skips"]
 [row.fields]
 # Backlog items carry filedAt and suggestedAt. Scheduled task items were
-# not observed (ADR 0004).
+# not observed.
 max_time = ["filedAt", "suggestedAt"]
 # sync.exclude applies to tasks too: a task whose project path matches an
 # exclude glob, or whose originating session is an excluded session id,
@@ -243,8 +243,8 @@ worktree_path = ["path"]
 [[row]]
 row = "scratch"
 write_path = "off"
-# Scratch workspaces are mirrored at the same path in every folder (ADR
-# "scratch workspaces"): a session record names
+# Scratch workspaces are mirrored at the same path in every folder: a
+# session record names
 # <data folder>/scratch-workspaces/<acct>/<org>/<leaf>, and that directory
 # is carried to the entering folder at the same path.
 files = ["scratch-workspaces"]
@@ -274,7 +274,7 @@ write_path = "off-verify"
 contested = true
 # dframe-store holds which groups and fork families are collapsed: Local
 # Storage only, never sent to the server, kept by the app itself when an
-# account's session ends (ADR 0003 second S1 round; ADR 0009).
+# account's session ends.
 # openedGroups is deliberately not listed: the app drops it when an
 # account's session ends, so it is account-level; each folder keeps its own.
 ls_keys = ["dframe-store"]
@@ -369,7 +369,7 @@ mirror_ls_time_path = ["timestamp"]
 # or version fails. A target with "*" checks every matching file.
 # config.json is read by a top-level span scan only. Version probes are
 # not critical: a failed one skips its row, which is enough to keep writes
-# safe (ADR 0004).
+# safe.
 
 [[probe]]
 id = "identity-config"
@@ -799,7 +799,7 @@ epitaxyPrefs = "internal_state"
 # acknowledge it. No preference has been confirmed to acknowledge a mode
 # on a tested Mac, so the table is empty: a mode other than "default" is
 # carried to a session new to the target only when the target's own
-# records already use it. Release checklist step 6 confirms the names.
+# records already use it. The names still need a check on a real Mac.
 
 [permission_acks]
 
@@ -818,9 +818,9 @@ epitaxyPrefs = "internal_state"
 # one session is asked about. A pattern holds {session} at most once. Each
 # pattern needs a fixed text of at least 8 characters that every match
 # contains (used to skip lines quickly). Empty means not known: callers
-# fall back. "observed" = seen on a tested Mac (ADR 0003, ADR 0004).
-# "from code" = read from the app's code of 7.37095.0 and confirmed by
-# release checklist step 4 before a release lists the version as tested.
+# fall back. "observed" = seen on a tested Mac.
+# "from code" = read from the app's code of 7.37095.0, still to be
+# confirmed against real log lines.
 # A code-read pattern that never matches only makes paritydesk fall back.
 #
 # Busy detection: a session is working from its turn_started line until a
@@ -893,7 +893,7 @@ account_changed = '\[account\] Login-state transition \(loggedOut: (?:null|true|
 # They name no account, so they never count as an account change: they
 # only make the active organization from the log unknown until the next
 # active_org line (LastReplica, used by online reconcile and artifact sync).
-# observed (7.37095.0); anchoring confirmed by checklist step 6.
+# observed (7.37095.0); anchoring still to be confirmed.
 account_changed_hint = [
   '\[connector-owner\] account changed\b',
   'Cannot get base query config: oauth failed \(not_logged_in detail=account changed mid-flow\)',
@@ -909,7 +909,7 @@ account_changed_hint = [
 
 # ---------------------------------------------------------------- online
 #
-# The online layer (ADR 0005): changes made after the launch through the
+# The online layer: changes made after the launch through the
 # app's own tools (P13), checked by the plugin's PreToolUse guard and
 # recorded by its PostToolUse hook. Values from the app code of
 # 7.37095.0; the armed read list, the untrusted reads and the guarded
@@ -1005,15 +1005,15 @@ row_key_prefix = "code:"
 
 # ---------------------------------------------------------------- artifacts
 #
-# Artifact sync through the claude-artifacts MCP tools (beta). Tool names and
-# schema facts: ADR 0006. Result field names are not in the app code (the
-# server is remote); they follow an earlier tool's observations and are
-# confirmed by release step R-AR-1. publish_via ships "off" (capture only)
-# until release step R-AR-4 passes for one transport ("files" or "version").
+# Artifact sync through the claude-artifacts MCP tools (beta). Result field
+# names are not in the app code (the server is remote); they follow an
+# earlier tool's observations and still need a check on a real Mac.
+# publish_via ships "off" (capture only) until publishing through one
+# transport ("files" or "version") has been confirmed on a real Mac.
 [artifacts]
 enabled = true
 server = "claude-artifacts"
-publish_via = "off"               # files | version | off (R-AR-4 decides)
+publish_via = "off"               # files | version | off
 read_mode = "chunks"              # only "chunks" in v0.2
 entry_path = "index.html"
 blob_suffix = ".html.txt"
@@ -1024,7 +1024,7 @@ version_max_bytes = 262144        # publish_via = "version" only
 max_title_units = 256
 list_page_limit = 100             # paged maximum
 max_list_pages = 50
-read_limit_lines = 1500           # 0: let the server size the parts (R-AR-2)
+read_limit_lines = 1500           # 0: let the server size the parts
 max_chunks = 64
 first_chunk_estimate = 98304
 round_bytes = 786432
@@ -1037,7 +1037,7 @@ max_rounds = 40
 others_marker = "<artifact-content-authored-by-others/>"
 wrapper_tag_pattern = '^untrusted-document-[0-9a-f]{8,64}$'
 wrapper_forms = ["bare", "nl"]
-reminder_prefixes = []            # filled from R-AR-1; empty = only whitespace may follow the closing tag
+reminder_prefixes = []            # filled once observed; empty = only whitespace may follow the closing tag
 version_pattern = '^[A-Za-z0-9._:-]{1,128}$'
 version_time_prefix = '^([0-9]{9,11})-'
 
@@ -1066,7 +1066,7 @@ file_path = ["path"]
 capabilities = ["capabilities"]
 
 [artifacts.refusals]
-# Prefixes of tool error texts; empty until observed (R-AR-5). Unmatched
+# Prefixes of tool error texts; empty until observed. Unmatched
 # errors are app_refused.
 type_made = []
 live_doc = []

@@ -41,7 +41,7 @@ no v0.1 was released.
 - Added: `doctor` checks `busy-now`, `account-change` and
   `chrome-pairing-org` (the organization Claude in Chrome pairs with, from
   the log, masked), and `chrome-bridge` reports a launch whose local
-  pairing Claude turned off. See ADR 0007.
+  pairing Claude turned off.
 - Changed: compatibility manifest signal patterns match only record
   lines, at the start of the message (after `<timestamp> [<level>] `);
   continuation lines are never matched. Each pattern needs a fixed text
@@ -52,7 +52,7 @@ no v0.1 was released.
   It is removed in v0.3.
 - Not yet confirmed on a real Mac: the 7.x patterns marked "from code"
   (turn clears, keep-awake release and uncounted lines, account change,
-  pairing lines); release checklist step 4 confirms them.
+  pairing lines).
 
 - Added: a native open-file scan (libproc, no cgo) replaces `lsof` for
   the quiescence check; `lsof` stays as the fallback. New config key
@@ -75,7 +75,7 @@ no v0.1 was released.
 - Added: collapsed sidebar groups and fork families carry between accounts
   (`sync.collapsed_groups`, on by default), written to Local Storage and
   checked after launch; groups of sessions or projects kept back by
-  `sync.exclude` stay on their account (row `sidebar-collapse`, ADR 0009).
+  `sync.exclude` stay on their account (row `sidebar-collapse`).
 - Added: the "show empty projects" setting carries between accounts; a
   folder Claude has not yet set up gets the carried Sessions sort direction
   and empty-group setting as its seed (row `sidebar-seed`, 7.x only).
@@ -86,11 +86,11 @@ no v0.1 was released.
   field and direction together), so different edits on two accounts both
   survive.
 - Not yet confirmed on a real Mac: that a written collapsed-group list
-  survives launch on 7.x (release checklist SO-1). If it does not, the
+  survives launch on 7.x. If it does not, the
   release ships `sync.collapsed_groups = false` and says so here.
 
 - Added: scratch workspaces ("Start without a folder" sessions) are
-  carried with sessions on Claude 7.x (row `scratch`, ADR 0008). The
+  carried with sessions on Claude 7.x (row `scratch`). The
   workspace is mirrored at the same path in the entering folder, so the
   session keeps its history and trust; files merge with the newest change
   winning and the other copy kept next to it, a `.git` folder is taken
@@ -103,8 +103,8 @@ no v0.1 was released.
   kept under `generations/scratch-kept/` until you remove them with
   `paritydesk backups prune --scratch`.
 - Not yet confirmed on a real Mac: that a mirrored scratch session opens
-  on the other account (release checklist S-1), and which previews work
-  there (S-5, S-6).
+  on the other account, and which previews work
+  there.
 
 - Added: changes that only Claude's own tools can make are queued at the
   switch and applied in the next Code session by the new
@@ -112,7 +112,7 @@ no v0.1 was released.
   group-by and sort (written only when the live value is still the one the
   account had, after a 45 s settle time and a check of the account and
   organization in Claude's log). The queue is derived: dropping it loses
-  nothing. See ADR 0005.
+  nothing.
 - Added: the plugin's PreToolUse guard and PostToolUse recorder for
   Claude's sidebar, session, settings and artifact tools. While a queue is
   armed for a session, only the listed calls with exactly the listed input
@@ -142,8 +142,7 @@ no v0.1 was released.
   MCP tools, what happens after a declined approval card, that
   `${CLAUDE_SESSION_ID}` expands in skills, the question tool in every
   session kind, how soon a sidebar write survives the first reconcile and
-  whether every launch logs the account and organization (release
-  checklist R-ON-1 to R-ON-4, R-ON-6 and R-ON-9). 6.x gets no online
+  whether every launch logs the account and organization. 6.x gets no online
   steps.
 
 - Added: row `pins` carries which Code sessions are pinned. paritydesk
@@ -154,7 +153,7 @@ no v0.1 was released.
   pins question, unpins first, then pins; when unpinning a session would
   also unpin pinned sessions under it, those are pinned again (or the
   unpin is held back with a warning when they cannot be: archived or
-  scheduled runs, or a hidden section). See ADR 0005, section "Pins".
+  scheduled runs, or a hidden section).
 - Added: `plan`, `switch` and `sync` JSON `online` gains `pins_keep`,
   `pins_blocked`, `pins_source` (`idb`, `mirror`, `none`) and
   `pins_reason` (always present; `""` unless the source is `none`);
@@ -171,7 +170,7 @@ no v0.1 was released.
 - Not yet confirmed on a real Mac: the pin list's database ids from the
   metadata keys, the cascade and keep steps with a fork and a hand-off,
   the hidden-section deferral, a clean read right after Claude quits, and
-  the backup list's time stamp (release checklist R-PIN-1 to R-PIN-5).
+  the backup list's time stamp.
 
 - Added: artifact sync, **capture only (beta)**: `/paritydesk:artifacts`
   saves the claude.ai artifacts of the account Claude is on into
@@ -180,7 +179,7 @@ no v0.1 was released.
   other profiles is built (outbox file plus a folder grant, verified by
   reading the page back) but ships turned off (the compatibility
   manifest's `[artifacts] publish_via = "off"`, not a config.toml key)
-  until release step R-AR-4 has passed on a real Mac. ADR 0006.
+  until publishing has been confirmed on a real Mac.
 - Added: `paritydesk artifacts status|plan|ingest|allow|skip|forget|import-legacy`.
   `allow`, `forget` and `import-legacy --apply` run only in Terminal.
   `import-legacy --from <dir>` imports the artifact archive of an earlier
@@ -196,7 +195,7 @@ no v0.1 was released.
   `--keep-artifacts=false`.
 - Not yet confirmed on a real Mac: every artifact tool's result shape,
   the outbox grant and publish path, refusal texts and the account check
-  after an in-app account change (release checklist R-AR-1 to R-AR-10).
+  after an in-app account change.
 
 - Added: hidden `profile adopt --from-legacy` for people coming from an
   earlier folder-swap script; see docs/migration-from-legacy.md. A dry run
@@ -296,15 +295,13 @@ no v0.1 was released.
   job only.
 - Documentation: [docs/install.md](docs/install.md) (why paritydesk is
   not notarized, the from-source tap, `go install`, the tarball and its
-  checksum), [docs/integrations.md](docs/integrations.md), the support
-  archive in [PRIVACY.md](PRIVACY.md#the-support-archive), and release
-  checklist steps 25 to 35 (integrations, support archive and the
-  quarantine gate for design risk R8).
+  checksum), [docs/integrations.md](docs/integrations.md), and the support
+  archive in [PRIVACY.md](PRIVACY.md#the-support-archive).
 
 ### Defaults
 
 - **The sidebar view is synced by default** (`sync.sidebar_view = true`).
-  ADR 0003 showed that pin order and group order, written to Local
+  A check on a real Mac showed that pin order and group order, written to Local
   Storage and the config mirror together, survive a relaunch. Its
   second S1 round found that section sort, group-by and order are kept
   per account on Claude's servers and come back at launch, while section
@@ -337,7 +334,7 @@ no v0.1 was released.
   security grants, account-bound fields, resume marks) is no longer
   reported as a conflict.
 - The compatibility manifest for app 6.x follows a read-only survey of
-  the on-disk shapes ([ADR 0004](docs/adr/0004-data-shape-survey.md)):
+  the on-disk shapes:
   session tombstones are a bare epoch-ms number; parent links include
   nested fields; a session's worktree fields move as one group; security
   grants in a session record keep the target account's own value and are
@@ -516,11 +513,10 @@ no v0.1 was released.
 ### Not yet confirmed on a real Mac
 
 - Every item above is covered by automated tests with synthetic data
-  only. The release checklist confirms them on a real Mac before v0.2.0 is
-  published; until then the README describes them as designed, not as
-  confirmed. In particular the integrations (steps 26 to 28), the
-  support archive (step 29) and every install path (steps 31 to 35) have
-  not been run on a real Mac.
+  only. Until they are confirmed on a real Mac, the README describes them
+  as designed, not as confirmed. In particular the integrations, the
+  support archive and every install path have not been run on a real
+  Mac.
 - The tap formula installs from source rather than a prebuilt tarball,
   unlike the original design (D23), so that no unsigned downloaded binary
   is quarantined (R8).

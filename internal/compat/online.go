@@ -10,8 +10,7 @@ import (
 )
 
 // OnlineSpec is the [online] table: the online layer that reconciles pins
-// and sidebar settings through the app's own tools after a launch (ADR
-// 0005). The armed read list, the untrusted-read list and the guarded
+// and sidebar settings through the app's own tools after a launch. The armed read list, the untrusted-read list and the guarded
 // servers are code; the manifest may only add servers and floor tools.
 type OnlineSpec struct {
 	Enabled              bool              `toml:"enabled"`

@@ -1231,7 +1231,7 @@ func (h *harness) osaQuit(ctx context.Context) ([]byte, error) {
 // temporary HOME the guards of newHarness checked, so no other app is
 // signalled; as in e2e.sh, a pid that exits and is reused between the ps
 // listing and the signal is not excluded. This runs wherever the e2e
-// tests run, which includes a maintainer's Mac when the release checklist
+// tests run, which includes a maintainer's Mac when a maintainer
 // runs scripts/ci/e2e.sh there.
 func (h *harness) stopStub(t *testing.T) {
 	t.Helper()
