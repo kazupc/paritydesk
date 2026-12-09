@@ -16,6 +16,8 @@
     "remotion": "4.0.549"
   },
   "devDependencies": {
+    "@fontsource/inter": "5.3.1",
+    "@fontsource/jetbrains-mono": "5.3.1",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
