@@ -35,4 +35,44 @@ export const THEME = {
   fontMono: 'JetBrains Mono',
 } as const;
 
-export const COPY = {} as const;
+export const COPY = {
+  hook: 'Two Claude accounts. One Mac.',
+  // Verbatim paritydesk output; only the counts are made up. Lines may be
+  // cut from the end, never dropped or reworded in the middle.
+  terminal: {
+    command: 'paritydesk switch',
+    plan: [
+      'Plan: work to personal (approximate until Claude quits)',
+      '  sessions      +3 new  ~2 updated',
+      '  environments  +1 new',
+      '  sidebar       ~1 updated',
+      'DESTRUCTIVE: none',
+    ],
+    ask: 'Apply this plan? [y/N] ',
+    answer: 'y',
+    done: 'Switched from work to personal.',
+  },
+  carried: ['Sessions', 'Environments', 'Sidebar and pins', 'Worktrees'],
+  tagline: 'Everything except the account stays the same.',
+  inSession: {
+    caption: 'Or switch from inside a Code session.',
+    command: '/paritydesk:switch',
+    buttons: ['Switch', 'Cancel'],
+  },
+  safety: ['Never signs you out.', 'No network. No telemetry.', 'Backups before every write.'],
+  end: {
+    wordmark: 'paritydesk',
+    install: ['brew trust kazupc/tap', 'brew install kazupc/tap/paritydesk'],
+    url: 'github.com/kazupc/paritydesk',
+    note: 'Experimental · macOS · Unofficial. Not affiliated with Anthropic.',
+  },
+  // Invented session titles for the sidebar. Nothing here is a real session.
+  sessions: [
+    'Fix flaky login test',
+    'Refactor billing module',
+    'Draft release notes',
+    'Review API pagination',
+    'Update onboarding docs',
+    'Investigate slow query',
+  ],
+} as const;
