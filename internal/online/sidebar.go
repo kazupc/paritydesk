@@ -252,7 +252,7 @@ func (sidebarProvider) Build(in BuildInput) ([]Step, []Warning, error) {
 		// A field whose known prior already equals the intent cannot
 		// change anything: the live check would find it equal (done) or
 		// changed elsewhere (skipped). Dropping it keeps a switch without
-		// sidebar changes from publishing a queue (ADR 0005).
+		// sidebar changes from publishing a queue.
 		if data.Intended.GroupBy != nil && data.Prior.GroupBy != nil && *data.Prior.GroupBy == *data.Intended.GroupBy {
 			data.Intended.GroupBy, data.Prior.GroupBy = nil, nil
 		}

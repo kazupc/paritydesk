@@ -100,7 +100,7 @@ func TestArtifactsNoDefaultLegacyPath(t *testing.T) {
 			return true
 		})
 	}
-	for _, rel := range []string{"docs/adr/0006-artifact-sync.md", "plugin/skills/artifacts/SKILL.md"} {
+	for _, rel := range []string{"plugin/skills/artifacts/SKILL.md"} {
 		b, err := os.ReadFile(filepath.Join(repoRoot(t), rel))
 		if err != nil {
 			t.Fatal(err)
@@ -123,11 +123,11 @@ func TestArtifactsNotInBundle(t *testing.T) {
 }
 
 // TestArtifactsExampleVersionIDs: example version ids in the artifacts
-// code, its testdata and ADR 0006 use the fake prefix (M17).
+// code and its testdata use the fake prefix (M17).
 func TestArtifactsExampleVersionIDs(t *testing.T) {
 	re := regexp.MustCompile(`(?:^|[^0-9.])([0-9]{9,11}-[0-9a-f]{4,})\b`)
 	for _, rel := range trackedFiles(t) {
-		if !strings.HasPrefix(rel, "internal/artifacts/") && rel != "docs/adr/0006-artifact-sync.md" {
+		if !strings.HasPrefix(rel, "internal/artifacts/") {
 			continue
 		}
 		b, err := os.ReadFile(filepath.Join(repoRoot(t), rel))

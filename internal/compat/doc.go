@@ -15,6 +15,6 @@
 // The classification also bounds writes: file ops are allowed only below
 // the synced globs (expanded for the entering replica), so an entry no
 // list names is never touched, and ls_never_touched adds Local Storage
-// items that are never written. ADR 0004 records the survey behind the
-// 6.x manifest.
+// items that are never written. The 6.x manifest comes from a read-only survey of app
+// 6.28899.2.
 package compat

@@ -247,7 +247,7 @@ func TestDoctor(t *testing.T) {
 }
 
 // TestObservedEntriesClassified: every top-level entry the read-only
-// survey found on app 6.28899.2 (ADR 0004) is classified by the embedded
+// survey found on app 6.28899.2 is classified by the embedded
 // manifest, credential-like ones as never touched; an unknown name is not.
 func TestObservedEntriesClassified(t *testing.T) {
 	m := testkit.Manifest(t)

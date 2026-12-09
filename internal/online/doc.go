@@ -1,4 +1,4 @@
-// Package online is the online layer (ADR 0005): changes paritydesk can
+// Package online is the online layer: changes paritydesk can
 // only make through the desktop app's own tools after a launch (P13
 // reconcile), the read-only capture before a quit (P1), the PreToolUse
 // guard and the PostToolUse recorder.

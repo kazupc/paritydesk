@@ -40,7 +40,7 @@ func FakeUUID(n int) string { return fmt.Sprintf("00000000-0000-4000-8000-%012x"
 func FakeSession(n int) string { return "local_" + FakeUUID(n) }
 
 // Session is one synthetic session record. Records carry the member names
-// and nesting observed on app 6.28899.2 (ADR 0004).
+// and nesting observed on app 6.28899.2.
 type Session struct {
 	N              int // FakeSession(N)
 	Title          string

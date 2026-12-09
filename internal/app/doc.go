@@ -1,6 +1,5 @@
 // Package app observes and controls the desktop app without patching it,
-// without debugging switches and without signals (design D14, D15, D20,
-// ADR 0003).
+// without debugging switches and without signals (design D14, D15, D20).
 //
 //   - Processes are listed with sysctl (KERN_PROC_ALL, KERN_PROCARGS2), any
 //     install path, both --user-data-dir forms. Helpers that live in the

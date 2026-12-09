@@ -16,7 +16,7 @@ import (
 	"github.com/kazupc/paritydesk/internal/state"
 )
 
-// chromeNote explains Claude in Chrome with several accounts (ADR 0003).
+// chromeNote explains Claude in Chrome with several accounts.
 var chromeNote = i18n.Tx(i18n.ProgressP0ChromeNote)
 
 // InitOptions are the answers `init` collects interactively.

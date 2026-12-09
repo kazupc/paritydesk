@@ -52,7 +52,7 @@ type RowSpec struct {
 	// Fields lists record field names with special handling (D8, D10),
 	// keyed by role: "per_field", "account_bound", "grant", "run_state",
 	// "busy", "max_time", "parent" (fork and routine family links),
-	// "worktree" and others (see ADR 0004). A role value may be a dotted
+	// "worktree" and others. A role value may be a dotted
 	// path into nested objects where the role says so. The orchestrator
 	// copies them into rows.Policy.Fields; no other package hard-codes field
 	// names.
@@ -174,7 +174,7 @@ type Footprint struct {
 
 // Classification lists top-level data-folder entries by class. Entries
 // that no list names are treated as never touched: plan validation allows
-// file writes only below Synced (see ADR 0004).
+// file writes only below Synced.
 type Classification struct {
 	NeverTouched         []string `toml:"never_touched"`
 	NeverUntilClassified []string `toml:"never_until_classified"`
@@ -386,7 +386,7 @@ type Decision struct {
 	Reasons     []string      `json:"reasons,omitempty"`
 }
 
-// Decide maps the inputs to a mode (see docs/dev/implementation-plan.md):
+// Decide maps the inputs to a mode:
 //
 //	identity unreadable, or a downgrade          -> refuse
 //	no manifest covers the version               -> swap-only

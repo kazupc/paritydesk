@@ -6,7 +6,7 @@ import (
 )
 
 // embeddedArtifacts returns the 7.x [artifacts] table with publish_via
-// set to files (the transport of R-AR-4).
+// set to files (the transport to confirm first).
 func embeddedArtifacts(t *testing.T) ArtifactsSpec {
 	t.Helper()
 	ms, err := Load("")
@@ -123,7 +123,7 @@ func TestCheckOverrideArtifacts(t *testing.T) {
 			t.Errorf("%s: override accepted", name)
 		}
 	}
-	// publish_via "files" over an embedded "off": the transport R-AR-4
+	// publish_via "files" over an embedded "off": the transport a real-Mac check
 	// tests through an override.
 	off := cloneArtifacts(base)
 	off.PublishVia = ArtifactsPublishOff

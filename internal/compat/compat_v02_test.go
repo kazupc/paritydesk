@@ -223,7 +223,7 @@ func TestEmbeddedManifestsLoadWithV02Anchors(t *testing.T) {
 			t.Errorf("%s: online.enabled = %v", m.Name, m.Online.Enabled)
 		}
 		// Artifact sync is on for 7.x only, and ships capture only
-		// (publish_via = "off") until release step R-AR-4 passes.
+		// (publish_via = "off") until publishing is confirmed on a real Mac.
 		if m.Artifacts.Enabled != (m.Name == "7.x") || (m.Artifacts.Enabled && m.Artifacts.PublishVia != "off") {
 			t.Errorf("%s: artifacts enabled = %v, publish_via %q", m.Name, m.Artifacts.Enabled, m.Artifacts.PublishVia)
 		}

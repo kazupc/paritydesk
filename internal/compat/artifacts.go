@@ -11,7 +11,7 @@ import (
 )
 
 // ArtifactsSpec is the [artifacts] table: artifact sync through the
-// claude-artifacts MCP tools (beta, ADR 0006).
+// claude-artifacts MCP tools (beta).
 type ArtifactsSpec struct {
 	Enabled            bool                `toml:"enabled"`
 	Server             string              `toml:"server"`
@@ -261,8 +261,8 @@ func validateWrapperForms(forms []string) error {
 // [artifacts] table (spec-artifacts 11.3): it may lower limits, add
 // refusal prefixes, reminder prefixes, wrapper forms and field names, and
 // choose the publish transport (files, version or off: the embedded
-// manifest ships off until release step R-AR-4 has passed, and that step
-// is run with an override); it may not enable artifact sync
+// manifest ships off until publishing has been confirmed on a real Mac,
+// which is tried with an override); it may not enable artifact sync
 // where the embedded manifest does not, change the server, or change the
 // fixed names and patterns.
 func checkOverrideArtifacts(base, over *Manifest) error {

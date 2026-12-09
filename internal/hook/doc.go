@@ -6,7 +6,7 @@
 // needed, a sign-in or drift was found, or changes wait to be applied in
 // Claude, stays silent outside the desktop app, and never fails the
 // session (exit 0 on every error). PreToolUse is the guard of the online
-// layer (ADR 0005): it denies, while a queue is armed for the session,
+// layer: it denies, while a queue is armed for the session,
 // every call on the guarded servers that is not an offered queue step,
 // and never answers allow. PostToolUse records validated fields of the
 // results of queued calls. Spike S5 showed both fire for the tools the

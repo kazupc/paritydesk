@@ -1,6 +1,6 @@
 // Package scratch is the adapter of row scratch: scratch workspaces
 // ("Start without a folder" sessions) mirrored at the same path in every
-// data folder (ADR 0008, spec-scratch).
+// data folder.
 //
 // A session record names its workspace by absolute path,
 // <data root>/Claude/scratch-workspaces/<acct>/<org>/<leaf>. Refs finds

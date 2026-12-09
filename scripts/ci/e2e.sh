@@ -365,7 +365,7 @@ do_probe() {
 	elif [ "$v_none" = ok ]; then
 		conclusion="Apple Events reach the stub outside sandbox-exec and under an allow-all profile, but not under (deny network*): a rule of that profile is the blocker, so a narrower profile could work. The tests run without sandbox-exec for now. $nonet_note"
 	elif [ "$runner_blocks_ae" = 1 ]; then
-		conclusion="The runner refuses Apple Events from osascript to the running stub even outside any sandbox, in a way the stub cannot cause (see the classes and the Finder control). The stub-app tests cannot run here. A skip still fails the job unless a maintainer has set the repository variable PARITYDESK_E2E_ALLOW_SKIP=1; then the manual run of docs/release-checklist.md is required before every release."
+		conclusion="The runner refuses Apple Events from osascript to the running stub even outside any sandbox, in a way the stub cannot cause (see the classes and the Finder control). The stub-app tests cannot run here. A skip still fails the job unless a maintainer has set the repository variable PARITYDESK_E2E_ALLOW_SKIP=1; then a maintainer must run them by hand before every release."
 	else
 		conclusion="Unexpected probe results (see the classes): the stub may hang, have crashed or answer wrongly, or the refusal may be the stub's own. That is not shown to be the runner's policy. The tests run and a skip fails the job."
 	fi
@@ -461,10 +461,10 @@ do_run() {
 		# the stub cannot cause (PARITYDESK_E2E_RUNNER_BLOCKS_AE=1).
 		if [ "${PARITYDESK_E2E_ALLOW_SKIP:-}" = "1" ] && [ "${PARITYDESK_E2E_RUNNER_BLOCKS_AE:-}" = "1" ]; then
 			result="NOT RUN (skipped; the diagnostic showed that this runner refuses Apple Events, and skips are allowed)"
-			echo "::warning title=e2e not run::the stub-app tests did not run: this runner refuses Apple Events to the stub (see the Apple Events diagnostic). Nothing was tested. Before a release, run them on a self-hosted runner or a Mac or macOS VM without the real app (docs/release-checklist.md)."
+			echo "::warning title=e2e not run::the stub-app tests did not run: this runner refuses Apple Events to the stub (see the Apple Events diagnostic). Nothing was tested. Before a release, run them on a self-hosted runner or a Mac or macOS VM without the real app (see CONTRIBUTING.md)."
 		elif [ "${PARITYDESK_E2E_RUNNER_BLOCKS_AE:-}" = "1" ]; then
 			result="FAILED (skipped; the diagnostic showed that this runner refuses Apple Events, but skips are not allowed)"
-			echo "::error title=e2e skipped::the stub-app tests were skipped, so nothing was tested. The diagnostic shows that this runner refuses Apple Events; a maintainer may accept that by setting the repository variable PARITYDESK_E2E_ALLOW_SKIP=1, which makes the manual run of docs/release-checklist.md required before every release"
+			echo "::error title=e2e skipped::the stub-app tests were skipped, so nothing was tested. The diagnostic shows that this runner refuses Apple Events; a maintainer may accept that by setting the repository variable PARITYDESK_E2E_ALLOW_SKIP=1, which makes a manual run by a maintainer required before every release"
 			[ "$status" = "0" ] && status=1
 		else
 			result="FAILED (skipped, although the diagnostic did not show that the runner refuses Apple Events)"

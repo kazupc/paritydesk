@@ -437,7 +437,7 @@ func TestScratchRemovalAfterPreviewIsDeferred(t *testing.T) {
 
 // A detached run with a confirmed plan: a scratch file removed after the
 // person's plan is deferred at P2 too, so the run does not stop with exit
-// 3 (spec-scratch 3.3, checklist S-7).
+// 3.
 func TestScratchRemovalAfterConfirmedPlanIsDeferred(t *testing.T) {
 	e := newScratchEnv(t)
 	ctx := context.Background()
