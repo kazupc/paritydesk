@@ -27,6 +27,13 @@ npm run verify     # check the rendered files against the numbers above
 The first render downloads the headless Chrome that Remotion draws with.
 `out/` is not committed.
 
+The GIF at the top of the repository's README is a copy of the rendered
+one. After `npm run gif`, update it with:
+
+```
+cp out/paritydesk-promo-short.gif ../docs/assets/paritydesk-promo.gif
+```
+
 ## Changing the words
 
 All copy, colours and scene lengths are in `src/config.ts`.

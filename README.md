@@ -8,6 +8,8 @@ between them with one command. Everything except the account stays the
 same on every account: your Code sessions, environments, sidebar and
 pins.
 
+![A terminal runs paritydesk switch; the app window comes back on the other account with the same sessions and sidebar](docs/assets/paritydesk-promo.gif)
+
 ## What it does
 
 - **Switch in one step.** `paritydesk switch` in Terminal, or
