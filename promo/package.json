@@ -5,7 +5,12 @@
   "description": "Source of the paritydesk promo video. Not part of the paritydesk binary.",
   "type": "module",
   "scripts": {
-    "studio": "remotion studio",
+    "studio": "remotion studio src/index.ts",
+    "render": "node scripts/render.mjs",
+    "gif": "node scripts/gif.mjs",
+    "poster": "node scripts/poster.mjs",
+    "frames": "node scripts/frames.mjs",
+    "verify": "node scripts/verify.mjs",
     "test": "vitest run"
   },
   "dependencies": {

@@ -1,2 +1,4 @@
 node_modules/
 out/
+# Your own music track; see README.md
+public/bgm.mp3

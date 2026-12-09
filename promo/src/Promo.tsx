@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Sequence} from 'remotion';
+import {AbsoluteFill, Audio, Sequence, staticFile} from 'remotion';
 import {SCENES, type SceneId} from './config';
 import {Backdrop} from './components/Backdrop';
 import {End} from './scenes/End';
@@ -18,9 +18,12 @@ const SCENE_COMPONENTS: Record<SceneId, React.FC> = {
   end: End,
 };
 
-export const Promo: React.FC<{bgm: boolean}> = () => (
+// With bgm set, public/bgm.mp3 plays under the whole video. scripts/render.mjs
+// sets it only when that file exists.
+export const Promo: React.FC<{bgm: boolean}> = ({bgm}) => (
   <AbsoluteFill>
     <Backdrop />
+    {bgm ? <Audio src={staticFile('bgm.mp3')} /> : null}
     {SCENES.map((scene) => {
       const Scene = SCENE_COMPONENTS[scene.id];
       return (
