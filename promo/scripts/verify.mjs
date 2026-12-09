@@ -33,6 +33,9 @@ if (existsSync(MP4)) {
 if (existsSync(GIF)) {
   const info = probe(GIF);
   expect('gif width', info.streams[0].width, 960);
+  // The GIF runs through the terminal and switch scenes, tagline included.
+  const gifSeconds = Number(info.format.duration);
+  if (Math.abs(gifSeconds - 14) > 0.1) problems.push(`gif duration: got ${gifSeconds} s, want 14 s`);
   const size = statSync(GIF).size;
   if (size > 10 * 1024 * 1024) problems.push(`gif size: ${size} bytes is over 10 MB`);
   console.log(`${GIF}: ${info.streams[0].width}px wide, ${(size / 1024 / 1024).toFixed(2)} MB`);

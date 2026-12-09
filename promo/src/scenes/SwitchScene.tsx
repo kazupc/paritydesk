@@ -17,7 +17,7 @@ const TERMINAL_SCENE = SCENES[1].duration;
 // sessions, same order, same session open. Only the chip changed.
 export const SwitchScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const terminalOut = ramp(frame, 60, 90);
+  const terminalOut = ramp(frame, 40, 75);
   const windowIn = enter(frame, 85, 30);
   const dim = ramp(frame, 140, 165) - ramp(frame, 220, 250);
   const flip = ramp(frame, 170, 215);
@@ -25,7 +25,7 @@ export const SwitchScene: React.FC = () => {
     <AbsoluteFill>
       <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}>
         <Terminal
-          lines={terminalLines(-TERMINAL_SCENE, 15)}
+          lines={terminalLines(-TERMINAL_SCENE)}
           opacity={1 - terminalOut}
           scale={1 - 0.04 * terminalOut}
         />
@@ -44,6 +44,8 @@ export const SwitchScene: React.FC = () => {
       <div style={{position: 'absolute', left: 1270, top: 290}}>
         <Checklist items={COPY.carried} startFrame={265} stagger={22} />
       </div>
+      {/* The command's result, as a caption once the window is back. */}
+      <Caption text={COPY.terminal.done} enterAt={235} exitAt={365} top={904} size={54} />
       <Caption text={COPY.tagline} enterAt={370} top={900} size={62} />
     </AbsoluteFill>
   );

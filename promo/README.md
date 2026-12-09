@@ -18,7 +18,7 @@ npm install
 npm run studio     # preview and scrub in the browser
 npm test           # timeline, copy and font checks
 npm run render     # out/paritydesk-promo.mp4 (1920x1080, 60 fps, H.264)
-npm run gif        # out/paritydesk-promo-short.gif (960 px, 15 fps, 12 s)
+npm run gif        # out/paritydesk-promo-short.gif (960 px, 15 fps, 14 s)
 npm run poster     # out/poster.png
 npm run frames     # out/frames: one frame per scene, full size and 960 px
 npm run verify     # check the rendered files against the numbers above
@@ -34,8 +34,11 @@ All copy, colours and scene lengths are in `src/config.ts`.
 The terminal shows paritydesk's real output. `src/copy.test.ts` compares
 those lines with `internal/i18n/catalog.go` and the install lines with the
 top-level README, so `npm test` fails when the wording there changes.
-Only the counts are made up. Cut lines from the end if you need it
-shorter; do not drop or reword a line in the middle.
+Only the counts are made up. The terminal stops at the answered question:
+the real command prints progress lines after it, so "Switched from work
+to personal." is shown as a caption, not as the next terminal line. Cut
+lines from the end if you need it shorter; do not drop or reword a line
+in the middle.
 
 Say only what the top-level README says, and keep the end card's
 "Experimental" and "Unofficial. Not affiliated with Anthropic." note.

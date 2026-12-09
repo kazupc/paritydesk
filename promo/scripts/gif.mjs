@@ -1,5 +1,5 @@
 // Cuts the short README GIF out of the rendered MP4: the terminal and the
-// switch, 4 s to 16 s. Fails when the GIF is over the size limit.
+// switch, 4 s to 18 s. Fails when the GIF is over the size limit.
 //
 // PROMO_GIF_FPS, PROMO_GIF_WIDTH and PROMO_GIF_LIMIT_BYTES override the
 // defaults; if the GIF is too large, lower the frame rate first.
@@ -8,7 +8,9 @@ import {existsSync, statSync} from 'node:fs';
 import {GIF, MP4, run} from './lib.mjs';
 
 const START_SECONDS = 4;
-const LENGTH_SECONDS = 12;
+// 14 s reaches the end of the switch scene, so the loop includes the
+// tagline that appears at 16.2 s.
+const LENGTH_SECONDS = 14;
 const fps = Number(process.env.PROMO_GIF_FPS ?? 15);
 const width = Number(process.env.PROMO_GIF_WIDTH ?? 960);
 const limit = Number(process.env.PROMO_GIF_LIMIT_BYTES ?? 10 * 1024 * 1024);
