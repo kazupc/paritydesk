@@ -105,6 +105,11 @@ jobs:
       - name: Install shellcheck
         # internal/cli runs shellcheck on the integration scripts and the
         # generated bash completion; without it those checks skip.
+        # Apple silicon only: Homebrew no longer ships Intel bottles, and
+        # building shellcheck's Haskell toolchain from source outruns the
+        # job timeout. Lint results don't depend on the OS, so one job
+        # running it is enough.
+        if: runner.arch == 'ARM64'
         env:
           HOMEBREW_NO_INSTALL_CLEANUP: '1'
         run: brew install shellcheck
