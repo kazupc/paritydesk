@@ -100,9 +100,10 @@ func (h *harness) testLeftoverHolder(t *testing.T) {
 	h.begin(t)
 	w := h.newWorld(t, "leftover-holder", "5s", stubSettings{})
 	h.initWorld(t, w)
-	h.launchStub(t)
+	pid := h.launchStub(t)
 	startHolder(t, filepath.Join(w.data, "Claude", "claude-code", "holder.bin"))
-	before := dataTree(t, w)
+	before := holderTree(t, w)
+	from := h.eventCount(t)
 	r := h.paritydesk(t, w, nil, []string{"switch"}, switchFlags("b")...)
 	if r.code != 10 {
 		t.Errorf("switch exited %d, want 10 (a file in the data folder is still in use)\n%s", r.code, r.output())
@@ -110,11 +111,24 @@ func (h *harness) testLeftoverHolder(t *testing.T) {
 	if !strings.Contains(r.output(), "files in the data folders are still in use") {
 		t.Errorf("the output does not name the held files\n%s", r.output())
 	}
-	if after := dataTree(t, w); !sameTree(before, after) {
-		t.Fatal("the data root changed although a file was still held")
+	// paritydesk quit the stub before the scan and relaunches it on a after
+	// the stop. Wait for that launch, so the comparison below never races
+	// the stub's own startup write.
+	h.waitLaunch(t, from, pid, "the stopped switch did not relaunch the stub on a")
+	if after := holderTree(t, w); !sameTree(before, after) {
+		t.Fatalf("the data root changed although a file was still held: %v", diffKeys(before, after))
 	}
 	st := h.status(t, w)
 	if st.Active != "a" || st.NeedsRecover {
 		t.Fatalf("after the stop: active %q, needs_recover %v; want a, false", st.Active, st.NeedsRecover)
 	}
+}
+
+// holderTree is dataTree without a's stubapp-runs.txt, which the stub
+// appends to at every launch (its relaunch after the stop included).
+func holderTree(t *testing.T, w *world) map[string]string {
+	t.Helper()
+	tree := dataTree(t, w)
+	delete(tree, "Claude/stubapp-runs.txt")
+	return tree
 }
